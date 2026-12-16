@@ -1,6 +1,7 @@
 // Loads question sets and topics from questions.xlsx (via SheetJS).
 // Sets:            key | label | name | sheet | source | description
-// Question sheets: id | topic | question | A | B | C | D | answer | explanation | note
+// Question sheets: id | topic | question | A | B | C | D | answer | explanation | note | details |
+//                  next_question | next_A..next_D | next_answer | next_explanation   (optional harder follow-up)
 // Topics:          key | name | icon | exam_count
 (function () {
   "use strict";
@@ -38,7 +39,13 @@
         if (!LETTERS.includes(answer)) return warn(`${where}: answer must be A, B, C or D. Skipped.`);
         if (!topics[topic]) return warn(`${where}: unknown topic "${topic}". Skipped.`);
         seen.add(id);
-        questions.push({ uid: `${key}-${id}`, id, set: key, topic, stem: str(r.question), choices, answer, explanation: str(r.explanation), note: str(r.note) });
+        const uid = `${key}-${id}`;
+        let next = null; // harder follow-up question
+        if (str(r.next_question)) {
+          next = { uid: uid + "-next", stem: str(r.next_question), choices: LETTERS.map((L) => str(r["next_" + L])), answer: str(r.next_answer).toUpperCase(), explanation: str(r.next_explanation) };
+          if (next.choices.some((c) => !c) || !LETTERS.includes(next.answer)) { warn(`${where}: incomplete follow-up question. Left out.`); next = null; }
+        }
+        questions.push({ uid, id, set: key, topic, stem: str(r.question), choices, answer, explanation: str(r.explanation), note: str(r.note), details: str(r.details), next });
       });
       return { key, label: str(s.label), name: str(s.name), source: str(s.source), description: str(s.description), questions };
     }).filter((s) => s.questions.length);

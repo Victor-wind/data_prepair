@@ -387,3 +387,7 @@ details.review[open] > summary { border-bottom: 1px solid var(--border); }
   .filters .select, .filters .select select { display: block; width: 100%; min-width: 0; }
   .filters .toggle { align-self: flex-start; }
 }
+.explanation h3 { margin: 1rem 0 0; }
+.fb-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.harder { margin-top: 1.25rem; border-top: 4px solid var(--purple); }
+.harder .opts { margin-top: 1rem; }

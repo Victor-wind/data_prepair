@@ -87,7 +87,7 @@
         </${Tag}>`;
       }).join("")}</div>`;
   }
-  const explainHTML = (q) => `<div class="explanation"><p>${q.explanation}</p></div>${q.note ? `<div class="key-note"><b>⚠️ Check this one.</b> ${q.note}</div>` : ""}`;
+  const explainHTML = (q) => `<div class="explanation"><p>${q.explanation}</p>${q.details ? `<h3>Why this is the answer</h3><p>${q.details}</p>` : ""}</div>${q.note ? `<div class="key-note"><b>⚠️ Check this one.</b> ${q.note}</div>` : ""}`;
   const sourceOf = (q) => `${findSet(q.set).label} #${q.id}`;
 
   // ---------- Home ----------
@@ -213,8 +213,26 @@
       $("submit").hidden = $("reveal").hidden = true;
       $("feedback").innerHTML = `<div class="panel feedback ${revealOnly ? "" : ok ? "ok" : "bad"}">
         <div class="fb-title">${revealOnly ? "Solution" : ok ? "Correct!" : `Not quite. You chose ${shown(q, salt, selected)}.`} <span class="muted">The answer is <b>${shown(q, salt, q.answer)}</b>.</span></div>
-        ${explainHTML(q)}${nextHref ? `<div class="fb-actions"><a class="btn primary" href="${nextHref}">Next question →</a></div>` : ""}</div>`;
+        ${explainHTML(q)}<div class="fb-actions">${q.next ? '<button class="btn" id="harder">Try a harder one</button>' : ""}${nextHref ? `<a class="btn primary" href="${nextHref}">Next question →</a>` : ""}</div></div>
+        <div id="harderBox"></div>`;
+      if (q.next) $("harder").onclick = () => openHarder(q.next);
       $("feedback").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    // The harder follow-up is extra practice: it is graded on the spot and not counted in progress.
+    let answerHarder = null;
+    const openHarder = (h) => {
+      $("harder").hidden = true;
+      $("harderBox").innerHTML = `<div class="panel harder"><header class="panel-head"><h2>A harder one</h2><span class="muted small">Extra practice, not scored</span></header>
+        <div class="stem"><p>${h.stem}</p></div><div id="hOpts">${optionsHTML(h, salt)}</div><div id="hFeedback"></div></div>`;
+      answerHarder = (L) => {
+        answerHarder = null;
+        $("hOpts").innerHTML = optionsHTML(h, salt, { selected: L, reveal: true });
+        $("hFeedback").innerHTML = `<div class="feedback inline"><div class="fb-title">${L === h.answer ? "Correct!" : `Not quite. You chose ${shown(h, salt, L)}.`} <span class="muted">The answer is <b>${shown(h, salt, h.answer)}</b>.</span></div><div class="explanation"><p>${h.explanation}</p></div></div>
+          ${nextHref ? `<div class="fb-actions"><a class="btn primary" href="${nextHref}">Next question →</a></div>` : ""}`;
+        $("hFeedback").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+      $("hOpts").querySelectorAll(".opt").forEach((b) => (b.onclick = () => answerHarder && answerHarder(b.dataset.letter)));
+      $("harderBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
     $("opts").querySelectorAll(".opt").forEach((b) => (b.onclick = () => choose(b.dataset.letter)));
     $("submit").onclick = () => selected && finish(false);
@@ -222,8 +240,9 @@
     document.onkeydown = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || /^(input|select|textarea)$/i.test(e.target.tagName)) return;
       const i = LETTERS.indexOf(e.key.toUpperCase());
-      if (i >= 0) choose(orderOf(q, salt)[i]);
-      else if (e.key === "Enter" && e.target.tagName !== "A") {
+      if (i >= 0 && answerHarder) answerHarder(orderOf(q.next, salt)[i]);
+      else if (i >= 0) choose(orderOf(q, salt)[i]);
+      else if (e.key === "Enter" && !(done && /^(A|BUTTON)$/.test(e.target.tagName)) && e.target.tagName !== "A") {
         if (!done && selected) { e.preventDefault(); finish(false); }
         else if (done && nextHref) { e.preventDefault(); location.hash = nextHref; }
       }

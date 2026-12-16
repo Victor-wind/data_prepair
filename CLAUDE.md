@@ -25,6 +25,7 @@ Static study site for the FBLA **Data Science & AI** objective test. Modeled on 
 ## Question content
 
 - Answers follow the source PDFs' keys even when doubtful. Doubts go in the `note` column, shown as "Check this one".
+- `details` is the longer "Why this is the answer" text. `next_*` columns hold the harder follow-up shown by "Try a harder one" in Practice; it is not counted in progress. Both were written by AI. Never refer to a choice by letter or position, because choices are shuffled.
 - Use HTML (`<sub>`, `<sup>`, `<b>`) for math. There is no LaTeX, and `$` is a plain dollar sign.
 
 ## Checks
