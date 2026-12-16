@@ -9,7 +9,8 @@ Static study site for the FBLA **Data Science & AI** objective test. Modeled on 
 - Plain HTML/CSS/JS. No build step, framework or npm. External assets: SheetJS (cdnjs, pinned) and Google Fonts.
 - The site must be served over http (`preview.bat` or `python -m http.server 8000`), because it fetches `questions.xlsx`.
 - `index.html` links local CSS/JS with `?v=N`. Bump `N` whenever `css/` or `js/` changes.
-- **Copyright:** the GitHub repo is public and FBLA prohibits redistribution without permission. `documents/` (source PDFs) is gitignored. `questions.xlsx` contains the same questions, so don't commit or publish it unless the user confirms.
+- Hosted on GitHub Pages from the `main` branch root: https://victor-wind.github.io/data_prepair/. Keep `.nojekyll`. Pushing to `main` updates the live site.
+- **Copyright:** the repo is public. The user chose to publish `questions.xlsx` so the site works for everyone. The source PDFs in `documents/` stay gitignored; don't commit them.
 
 ## Architecture
 

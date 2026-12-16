@@ -2,6 +2,8 @@
 
 A website for practicing for the **FBLA Data Science & AI** objective test (2026–27).
 
+**Live site:** https://victor-wind.github.io/data_prepair/ (once GitHub Pages is turned on: Settings → Pages → Deploy from a branch → `main`, `/ (root)`)
+
 - **Practice:** 450 questions with explanations. Filter by set, knowledge area, or missed questions.
 - **Mock exam:** a random 100-question, 50-minute test with the real number of questions per knowledge area, or any single test against the clock.
 - **Study guide:** short notes on every objective in FBLA's study guide.
@@ -17,4 +19,4 @@ All questions are in `questions.xlsx`. See its **How to edit** sheet.
 
 ## Credits
 
-Unofficial study aid. The questions belong to FBLA and FBLA Canada. Get permission before publishing them.
+Unofficial study aid. The questions belong to FBLA and FBLA Canada.
